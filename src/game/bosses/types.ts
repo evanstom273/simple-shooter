@@ -78,5 +78,5 @@ export const BOSS_NAMES: Record<BossId, string> = {
   firmament: 'The Firmament',
 }
 
-/** Gold for beating each (placeholder, Claude). */
-export const BOSS_GOLD: Record<BossId, number> = { rose: 600, ossuary: 800, gale: 800, firmament: 2000 }
+/** Gold for beating each (Claude's placeholder, halved by Lyra, #120). */
+export const BOSS_GOLD: Record<BossId, number> = { rose: 300, ossuary: 400, gale: 400, firmament: 1000 }

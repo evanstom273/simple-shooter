@@ -1146,7 +1146,8 @@ export class GameScene extends Phaser.Scene {
       if (pit) x = x - pit.x < pit.x + pit.w - x ? pit.x - 30 : pit.x + pit.w + 30
       y = this.level.floorY - 30
     }
-    this.gold.drop(x, y, goldFor(kind, Math.max(1, this.effectiveWave(run.wave))))
+    const value = goldFor(kind, Math.max(1, this.effectiveWave(run.wave)))
+    this.gold.drop(x, y, this.mode === 'section' ? Math.round((value * WAVES.storyGold) / 5) * 5 : value)
     runStore.set({ kills: run.kills + 1 })
     // Only dash and stomp kills heal (#69): the risky play keeps you alive; guns and hazards don't.
     if (source === 'dash' || source === 'stomp') this.onKill()
@@ -1703,12 +1704,11 @@ export class GameScene extends Phaser.Scene {
     else ring(this, c.x, c.y - 30, 40, 40, 0xffcf7a, { grow: 2, life: 300 })
   }
 
-  /** A Mote (#99), called in by a boss (#107). Kills drop a little gold; dash and stomp kills heal, like any other. */
+  /** A Mote (#99), called in by a boss (#107). No gold (Lyra, #120); dash and stomp kills heal, like any other. */
   private spawnMote(x: number, y: number, vx: number, vy: number) {
     let me: Mote | null = null
     me = new Mote(this, x, y, vx, vy, () => {
       if (!me) return
-      this.gold.drop(me.x, Math.min(me.y, this.level.floorY - 30), 10)
       runStore.set({ kills: runStore.get().kills + 1 })
       if (me.lastHitSource === 'dash' || me.lastHitSource === 'stomp') this.onKill()
     })

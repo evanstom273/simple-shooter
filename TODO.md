@@ -35,6 +35,7 @@ Living to-do list. Timestamps are Europe/London, ISO 8601 with UTC offset. Desig
 
 ## Done
 
+- [x] Gold: Motes give none, story kills and boss gold halved (#120). *(2026-12-04T04:00:00+00:00)*
 - [x] World 1's four bosses built and in the story: the Rose, the Ossuary, the Gale, the Firmament, plus Motes; boss bar and banner; Testing → Boss fights; squash-spring fix (#119). *(2026-11-15T07:40:00+00:00)*
 - [x] Moving platforms fixed (vanishing, dropping riders when rising, fall-through on slow frames); room checks and fixes; enemy route planning and spawn rules for hand-built rooms (#105). *(2026-11-15T01:57:38+00:00)*
 - [x] Celestial Gothic Horror rooms in the game as test rooms: the Nave, the Crypt, the Bell Tower, the Breach, the Sanctum; world colours, decorative candles and eyes (#103). *(2026-11-15T01:30:06+00:00)*

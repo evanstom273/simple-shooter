@@ -334,6 +334,8 @@ export const WAVES = {
   gold: { melee: 50, ranged: 50, tank: 150 },
   /** Gold scales linearly: ×1 at wave 1, ×`goldAtWave10` at wave 10, and on from there. */
   goldAtWave10: 5,
+  /** Story sections pay half of this (Lyra, #120: 1-1 gave ~7,000). Later sections still pay more, as they sit further up the curve. */
+  storyGold: 0.5,
   /** Gold pieces fly to you within this distance (#54 magnet). */
   magnetRange: 170,
 } as const
